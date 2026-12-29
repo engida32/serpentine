@@ -241,9 +241,9 @@ function pollGamepads(now: number) {
     right ||= !!b[15]?.pressed || ax > DEADZONE;
     for (const i of [0, 1, 2, 3, 8, 9]) pressed[i] ||= !!b[i]?.pressed;
   }
-  if (!anyPad) return;
 
-  const inMenu = !!activeMenu();
+  // Process empty polls too, so disconnecting the last pad releases held input.
+  const inMenu = anyPad && !!activeMenu();
   padHeld.up = up;
   padHeld.down = down;
   padHeld.left = left;
